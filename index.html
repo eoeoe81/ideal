@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genshin Male Ideal Type Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Start Screen -->
+    <section id="start-screen" class="card">
+      <p class="eyebrow">36 Questions • 42 Characters</p>
+      <h1>Genshin Male Ideal Type</h1>
+      <p class="subtitle">
+        Rate 36 everyday relationship and hangout scenarios from 1 (Strongly Disagree) to 5 (Strongly Agree)
+        to see which Genshin Impact guy matches your actual vibe.
+      </p>
+      <div class="meta-box">
+        <div><strong>Time:</strong> ~3 minutes</div>
+        <div><strong>Matching:</strong> 9-trait profile (Hybrid Cosine + Euclidean)</div>
+      </div>
+      <button id="start-btn" class="btn-primary">Start Quiz</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="progress-header">
+        <span id="progress-text">Question 1 / 36</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+
+      <h2 id="question-text" class="question-text"></h2>
+
+      <div class="likert-scale" id="likert-scale">
+        <button class="likert-btn" data-value="1">
+          <span class="num">1</span>
+          <span class="label">Strongly Disagree</span>
+        </button>
+        <button class="likert-btn" data-value="2">
+          <span class="num">2</span>
+          <span class="label">Disagree</span>
+        </button>
+        <button class="likert-btn" data-value="3">
+          <span class="num">3</span>
+          <span class="label">Neutral</span>
+        </button>
+        <button class="likert-btn" data-value="4">
+          <span class="num">4</span>
+          <span class="label">Agree</span>
+        </button>
+        <button class="likert-btn" data-value="5">
+          <span class="num">5</span>
+          <span class="label">Strongly Agree</span>
+        </button>
+      </div>
+
+      <div class="quiz-nav">
+        <button id="prev-btn" class="btn-secondary">← Back</button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-screen" class="card hidden">
+      <p class="eyebrow">Your Ideal Type</p>
+
+      <div class="result-hero">
+        <div class="portrait-wrap" id="result-portrait-wrap">
+          <img id="result-img" class="result-img" alt="" />
+          <div id="result-fallback" class="portrait-fallback hidden"></div>
+        </div>
+
+        <div class="result-hero-info">
+          <div class="top-match-header">
+            <div>
+              <h1 id="result-name"></h1>
+              <p id="result-region" class="region-tag"></p>
+            </div>
+            <div class="match-badge">
+              <span id="result-percent"></span>
+              <small>Match</small>
+            </div>
+          </div>
+          <p id="result-tagline" class="tagline"></p>
+          <p id="result-desc" class="result-desc"></p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>9-Dimension Breakdown</h3>
+        <p class="legend">
+          <span class="dot user-dot"></span> Your Vibe
+          <span class="dot char-dot"></span> Character Profile
+        </p>
+        <div id="dimension-bars" class="dimension-bars"></div>
+      </div>
+
+      <div class="section-block">
+        <h3>Closest Runner-Ups</h3>
+        <div id="runner-ups" class="runner-ups"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="copy-btn" class="btn-secondary">Copy Result</button>
+        <button id="restart-btn" class="btn-primary">Retake Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
